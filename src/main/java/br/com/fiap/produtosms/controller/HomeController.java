@@ -13,6 +13,16 @@ public class HomeController extends CommonController {
         return "home";
     }
 
+    @GetMapping("login")
+    public String login() {
+        return "login";
+    }
+
+    @GetMapping("cadastro")
+    public String cadastro() {
+        return "cadastro";
+    }
+
     @GetMapping("403")
     public String error403() {
         return "403";

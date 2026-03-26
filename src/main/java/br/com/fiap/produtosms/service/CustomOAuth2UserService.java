@@ -32,6 +32,11 @@ public final class CustomOAuth2UserService extends DefaultOAuth2UserService {
         Usuario usuario = this.usuarioRepository.findById(login)
                 .orElseGet(() -> this.usuarioRepository.save(new Usuario(login)));
 
+        if (!usuario.getRoles().contains("ROLE_PRODUTO")) {
+            usuario.addRole("ROLE_PRODUTO");
+            this.usuarioRepository.save(usuario);
+        }
+
         Set<GrantedAuthority> authorities = new HashSet<>();
         usuario.getRoles().forEach(role -> authorities.add(new SimpleGrantedAuthority(role)));
 

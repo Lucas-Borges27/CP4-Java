@@ -35,9 +35,12 @@
                 </button>
                 <div id="userMenu"
                      class="hidden absolute right-0 mt-2 w-48 bg-gray-800 border border-gray-700 rounded-md shadow-lg">
-                    <a href="/logout"
-                       class="block px-4 py-2 text-sm text-gray-200 hover:bg-gray-700"
-                       th:text="#{navbar.logout}">Sair</a>
+                    <form th:action="@{/logout}" method="post">
+                        <input th:if="${_csrf != null}" type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                        <button type="submit"
+                                class="block w-full px-4 py-2 text-left text-sm text-gray-200 hover:bg-gray-700"
+                                th:text="#{navbar.logout}">Sair</button>
+                    </form>
                 </div>
             </div>
         </div>

@@ -17,12 +17,15 @@ public class Usuario {
     @Id
     private String login;
 
+    private String senha;
+
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "usuarios_roles", joinColumns = @JoinColumn(name = "login"))
     @Column(name = "role")
     private Set<String> roles;
 
     public Usuario() {
+        this.roles = new HashSet<>();
     }
 
     public Usuario(String login) {
@@ -34,7 +37,23 @@ public class Usuario {
         return login;
     }
 
+    public void setLogin(String login) {
+        this.login = login;
+    }
+
+    public String getSenha() {
+        return senha;
+    }
+
+    public void setSenha(String senha) {
+        this.senha = senha;
+    }
+
     public Set<String> getRoles() {
         return roles;
+    }
+
+    public void addRole(String role) {
+        this.roles.add(role);
     }
 }

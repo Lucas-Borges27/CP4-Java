@@ -43,4 +43,21 @@ class HomeControllerTest {
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Bem-vindo ao sistema de produtos")))
                 .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Welcome to the product system"))));
     }
+
+    @Test
+    void deveRenderizarTelaDeLogin() throws Exception {
+        mockMvc.perform(get("/login"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Entrar com GitHub")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Entrar com login e senha")));
+    }
+
+    @Test
+    void deveRenderizarTelaDeCadastro() throws Exception {
+        mockMvc.perform(get("/cadastro"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("Cadastro de usuario")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("ROLE_USER")))
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("ROLE_PRODUTO")));
+    }
 }
